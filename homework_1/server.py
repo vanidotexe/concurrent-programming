@@ -103,7 +103,7 @@ def run_udp_server(host: str, port: int) -> None:
 
 def handle_udp_session(sock: socket.socket) -> None:
     while True:
-        data, client_addr = sock.recvfrom(65535 + 100)
+        data, client_addr = sock.recvfrom(65535)
 
         if len(data) == CONFIG_SIZE:
             try:
@@ -125,7 +125,7 @@ def handle_udp_session(sock: socket.socket) -> None:
     bytes_received: int = 0
 
     while True:
-        data, addr = sock.recvfrom(65535 + 100)
+        data, addr = sock.recvfrom(65535)
 
         if data == b"DONE":
             break
